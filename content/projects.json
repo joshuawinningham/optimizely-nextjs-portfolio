@@ -1,0 +1,66 @@
+[
+  {
+    "slug": "true-tourney",
+    "title": "TrueTourney",
+    "category": "Sports directory",
+    "summary": "I built a tournament finder that lets families compare dates, fees and open divisions before they commit to a weekend.",
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "Redis",
+      "Playwright"
+    ],
+    "challenge": "Finding an event is only half the job. Parents also need to know if their age group can play and what it will cost. Incomplete updates can make a full calendar look empty overnight.",
+    "approach": "I organized events by age group, month and city. A scheduled import checks incoming data before replacing existing listings and keeps a history of changes. Tournament directors can also submit events directly.",
+    "projectUrl": "https://www.truetourney.com/",
+    "image": "/images/true-tourney.png"
+  },
+  {
+    "slug": "art-party",
+    "title": "It’s an Art Party",
+    "category": "Marketplace",
+    "summary": "An art party directory where providers manage their own listings and sponsored placements across three cities.",
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "PostgreSQL",
+      "Stripe"
+    ],
+    "challenge": "Families need options close to home. Providers need a way to update their details and promote a listing without asking someone to edit a page.",
+    "approach": "I built separate city directories and an account area where providers manage listings, uploads and upgrades. Stripe webhooks keep sponsorships in sync with billing, and each city page has its own search metadata.",
+    "projectUrl": "https://www.itsanartparty.com/",
+    "image": "/images/its-an-art-party-nextjs.png"
+  },
+  {
+    "slug": "inventory",
+    "title": "Inventory & Order Tracker",
+    "category": "Operations",
+    "summary": "A stock and fulfillment system that tracks each order from entry to shipment and records inventory changes.",
+    "stack": [
+      "C#",
+      "ASP.NET Core",
+      "React",
+      "Azure SQL"
+    ],
+    "challenge": "When an order changes hands, a warehouse team needs to know what has already shipped, which stock counts changed and who made each change.",
+    "approach": "I built an ASP.NET Core API that enforces the steps in an order and deducts inventory automatically. A React interface surfaces low-stock alerts and an audit trail. The API runs in Azure Container Apps and stores records in Azure SQL.",
+    "projectUrl": "https://d1t1jyx1chuvoh.cloudfront.net/",
+    "image": "/images/inventory-order-tracker.png"
+  },
+  {
+    "slug": "scale-visibility",
+    "title": "ScaleVisibility",
+    "category": "Search analytics",
+    "summary": "I built an audit tool that checks how a website appears in AI search and helps site owners prioritize fixes.",
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "PostgreSQL",
+      "Inngest"
+    ],
+    "challenge": "A site owner who sees a competitor cited in a search answer needs a way to compare results and understand which technical issues they can address.",
+    "approach": "I brought citation tests, competitor comparisons and technical checks together in saved reports. The reports pair findings with concrete changes a site owner can make, and six public tools let people run individual checks.",
+    "projectUrl": "https://app.scalevisibility.com/",
+    "image": "/images/scale-visibility-app.png"
+  }
+]
