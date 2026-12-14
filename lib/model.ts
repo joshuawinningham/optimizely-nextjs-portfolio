@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { thumbnailKeys } from "./thumbnails.ts";
 
 export const project = z.object({
   slug: z
@@ -15,6 +16,7 @@ export const project = z.object({
     const url = new URL(value);
     return !url.username && !url.password;
   }, "Expected a public project URL"),
+  thumbnail: z.enum(thumbnailKeys),
   image: z
     .string()
     .regex(/^\/images\/[a-z0-9-]+\.png$/)
@@ -24,6 +26,10 @@ export const catalog = z
   .array(project)
   .min(1)
   .max(50)
+  .refine(
+    (items) => items.every((p) => p.thumbnail !== "screenshot" || p.image),
+    "A screenshot thumbnail needs a project screenshot",
+  )
   .refine(
     (items) => new Set(items.map((p) => p.slug)).size === items.length,
     "Duplicate project slug",

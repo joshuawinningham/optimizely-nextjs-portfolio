@@ -8,8 +8,8 @@ A collection of four web applications by [Joshua Winningham](https://www.joshwin
 
 ## Try the publishing workflow
 
-1. Open **CMS demo**, select TrueTourney and edit the summary.
-2. Compare **Draft** with **Published**. The draft changes as you type.
+1. Open **CMS demo**, select TrueTourney and choose **Project screenshot** under **Thumbnail**. You can also edit the summary.
+2. Compare **Draft** with **Published**. The draft shows the new image while the published card keeps the stadium.
 3. Choose **Simulate publish**. The published card now shows your revision.
 4. Inspect **GraphQL** for the original record. **Reset** restores the selected project. Reloading clears all practice edits.
 
@@ -44,6 +44,12 @@ npm run dev
 ```
 
 Open [localhost on port 3000](http://localhost:3000). The [project model](lib/model.ts) validates content. [Server components](app/page.tsx) handle rendering, while the layout switcher and [practice editor](components/workshop.tsx) handle interactions.
+
+### Choosing a thumbnail in CMS 12
+
+In the local editor, open **Selected work → TrueTourney → All Properties → Content**. Change **Thumbnail** from **Baseball stadium** to **Project screenshot**. While the change is a draft, the connected gallery still shows the stadium. Choose **Publish? → Publish Changes** and refresh the gallery. Both grid and list now show the application screenshot. Switch back to **Baseball stadium** and publish again to restore the illustration.
+
+The CMS stores the choice on each project. The frontend maps the [approved thumbnail keys](lib/thumbnails.ts) to four bundled illustrations or the current screenshot. Changing the thumbnail leaves the detail image and route intact. Adding new illustration files requires updating both the picker options and the frontend assets.
 
 ### Using the separate CMS 12 feed
 

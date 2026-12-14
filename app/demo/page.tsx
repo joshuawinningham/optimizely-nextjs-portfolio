@@ -13,8 +13,8 @@ export default async function Demo() {
         <span className="dot">.</span>
       </h1>
       <p className="lede">
-        Edit a summary and compare the draft with the published card. This
-        simulation stays in your browser and resets when you reload.
+        Pick a thumbnail or edit the summary, then compare your draft with the
+        published card. This simulation resets when you reload.
       </p>
       <Workshop projects={projects} items={items} />
     </section>

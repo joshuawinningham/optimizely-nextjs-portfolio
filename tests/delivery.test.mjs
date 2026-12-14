@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import snapshot from "../content/projects.json" with { type: "json" };
 import { deliver, sourceFrom, query } from "../lib/delivery.ts";
 import { catalog } from "../lib/model.ts";
+import { thumbnailKeys, thumbnailPath } from "../lib/thumbnails.ts";
+import { access } from "node:fs/promises";
 
 test("query maps every visible field and preserves the published sort order", async () => {
   const { items, projects } = await deliver("snapshot", snapshot);
@@ -13,6 +15,25 @@ test("query maps every visible field and preserves the published sort order", as
     Object.keys(snapshot[0]).sort(),
   );
 });
+test("thumbnail choices survive delivery independently of the route and detail image", async () => {
+  const record = { ...snapshot[0], slug: "renamed-case-study" };
+  for (const thumbnail of thumbnailKeys) {
+    const {
+      projects: [project],
+      items,
+    } = await deliver("snapshot", [{ ...record, thumbnail }]);
+    assert.equal(items[0].thumbnail, thumbnail);
+    assert.equal(project.image, record.image);
+    const path = thumbnailPath(project.thumbnail, project.image);
+    assert.equal(
+      path,
+      thumbnail === "screenshot" ? record.image : `/covers/${thumbnail}.svg`,
+    );
+    await access("public" + path);
+  }
+  const illustrated = { ...record, thumbnail: "art-party", image: null };
+  assert.deepEqual(catalog.parse([illustrated]), [illustrated]);
+});
 test("only approved content fields reach the frontend", () => {
   const input = { ...snapshot[0], internalId: 1, path: "example" };
   assert.deepEqual(catalog.parse([input]), [snapshot[0]]);
@@ -20,6 +41,9 @@ test("only approved content fields reach the frontend", () => {
     { projectUrl: "javascript:void(0)" },
     { slug: "../../secret" },
     { image: "/images/../config" },
+    { thumbnail: "../../secret" },
+    { thumbnail: "https://example.org/cover.svg" },
+    { thumbnail: "screenshot", image: null },
     { title: "" },
     { summary: "  " },
   ]) {
@@ -42,9 +66,10 @@ test("live local CMS reads stay on the development machine", async (t) => {
   t.mock.method(globalThis, "fetch", async (url, opts) => {
     assert.equal(url, "http://127.0.0.1:5086/api/projects");
     assert.equal(opts.cache, "no-store");
-    return Response.json(snapshot);
+    return Response.json([{ ...snapshot[0], thumbnail: "screenshot" }]);
   });
-  assert.deepEqual((await deliver("local", [])).projects, snapshot);
+  const { projects } = await deliver("local", snapshot);
+  assert.deepEqual(projects, [{ ...snapshot[0], thumbnail: "screenshot" }]);
 });
 test("Graph mode uses the expected operation, a server header and validated response", async (t) => {
   const { items } = await deliver("snapshot", snapshot);
