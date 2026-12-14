@@ -19,8 +19,8 @@ export default async function Architecture() {
       </h1>
       <p className="lede max-w-3xl">
         One project record supplies the portfolio card and the full case study.
-        An editor can change the words in both places without touching layout
-        code.
+        Editors can change the card thumbnail while keeping the original
+        screenshot on the case study.
       </p>
       <div className="steps grid gap-8 md:grid-cols-3">
         <section>

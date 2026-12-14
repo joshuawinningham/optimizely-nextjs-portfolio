@@ -20,6 +20,7 @@ export const query = `query Portfolio {
       challenge: Challenge
       approach: Approach
       projectUrl: ProjectLink
+      thumbnail: Thumbnail
       image: ScreenshotPath
     }
   }
@@ -33,7 +34,7 @@ const schema = buildSchema(`
   type PortfolioProject {
     ProjectSlug: String!, ProjectTitle: String!, ProjectCategory: String!,
     Summary: String!, TechnologyList: String!, Challenge: String!, Approach: String!,
-    ProjectLink: String!, ScreenshotPath: String, DisplayOrder: Int!
+    ProjectLink: String!, Thumbnail: String!, ScreenshotPath: String, DisplayOrder: Int!
   }
 `);
 
@@ -47,6 +48,7 @@ export function projectFields(p: Project, index: number) {
     Challenge: p.challenge,
     Approach: p.approach,
     ProjectLink: p.projectUrl,
+    Thumbnail: p.thumbnail,
     ScreenshotPath: p.image,
     DisplayOrder: (index + 1) * 10,
   };

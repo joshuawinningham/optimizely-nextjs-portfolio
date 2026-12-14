@@ -19,6 +19,7 @@ The public demo runs from an Optimizely CMS 12 snapshot. This is the intended co
 | Challenge | String | Problem the application addresses |
 | Approach | String | Implementation decisions |
 | ProjectLink | String | Public HTTPS URL |
+| Thumbnail | String | One of `true-tourney`, `art-party`, `inventory`, `scale-visibility` or `screenshot`. The last option requires a ScreenshotPath. |
 | ScreenshotPath | Optional string | Existing path such as `/images/true-tourney.png` or null |
 | DisplayOrder | Integer | Ascending display position |
 

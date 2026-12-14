@@ -1,6 +1,11 @@
 import { access, writeFile, rename } from "node:fs/promises";
 import { readLocal } from "../lib/model.ts";
+import { thumbnailKeys, thumbnailPath } from "../lib/thumbnails.ts";
 const rows = await readLocal();
+for (const key of thumbnailKeys) {
+  const art = thumbnailPath(key, null);
+  if (art) await access("public" + art);
+}
 for (const p of rows) if (p.image) await access("public" + p.image);
 const file = "content/projects.json";
 await writeFile(

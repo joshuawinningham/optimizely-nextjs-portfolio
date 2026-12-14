@@ -2,9 +2,15 @@
 import { useState } from "react";
 import type { Project } from "@/lib/model";
 import { ProjectCard } from "./project";
-import { RotateCcw } from "lucide-react";
+import {
+  thumbnailKeys,
+  thumbnailLabels,
+  thumbnailPath,
+} from "@/lib/thumbnails";
+import { Check, RotateCcw } from "lucide-react";
 
-type Versions = { draft: string; published: string };
+type Revision = Pick<Project, "summary" | "thumbnail">;
+type Versions = { draft: Revision; published: Revision };
 type Mode = "Draft" | "Published" | "GraphQL";
 export function Workshop({
   projects,
@@ -18,10 +24,27 @@ export function Workshop({
   const [mode, setMode] = useState<Mode>("Draft");
   const [notice, setNotice] = useState("");
   const project = projects[index];
-  const initial = { draft: project.summary, published: project.summary };
+  const original = { summary: project.summary, thumbnail: project.thumbnail };
+  const initial = { draft: original, published: original };
   const { draft, published } = edits[index] ?? initial;
-  const changed = published !== draft.trim();
-  const edited = project.summary !== published || draft !== project.summary;
+  const changed =
+    published.summary !== draft.summary.trim() ||
+    published.thumbnail !== draft.thumbnail;
+  const edited =
+    changed ||
+    draft.summary !== original.summary ||
+    draft.thumbnail !== original.thumbnail;
+  function edit(change: Partial<Revision>) {
+    save({ draft: { ...draft, ...change }, published }, "", "Draft");
+  }
+  function publish() {
+    const next = { ...draft, summary: draft.summary.trim() };
+    save(
+      { draft: next, published: next },
+      "Published in this demo only.",
+      "Published",
+    );
+  }
   function save(change: Versions, message: string, tab: Mode) {
     setEdits((prev) => ({ ...prev, [index]: change }));
     setMode(tab);
@@ -46,32 +69,53 @@ export function Workshop({
             </option>
           ))}
         </select>
+        <fieldset className="thumbnail-picker">
+          <legend>Thumbnail</legend>
+          <span aria-hidden>{thumbnailLabels[draft.thumbnail]}</span>
+          <div>
+            {thumbnailKeys.map((key) => {
+              const art = thumbnailPath(key, project.image);
+              if (!art) return null;
+              return (
+                <label
+                  key={key}
+                  title={thumbnailLabels[key]}
+                  style={{ backgroundImage: `url(${art})` }}
+                >
+                  <input
+                    type="radio"
+                    name="thumbnail"
+                    aria-label={thumbnailLabels[key]}
+                    value={key}
+                    checked={draft.thumbnail === key}
+                    onChange={() => edit({ thumbnail: key })}
+                  />
+                  {draft.thumbnail === key && (
+                    <Check size={18} strokeWidth={3} aria-hidden />
+                  )}
+                </label>
+              );
+            })}
+          </div>
+        </fieldset>
         <div className="flex items-center justify-between">
           <label htmlFor="copy">Summary</label>
-          <span className="counter">{draft.length} / 300</span>
+          <span className="counter">{draft.summary.length} / 300</span>
         </div>
         <textarea
           id="copy"
-          value={draft}
+          value={draft.summary}
           rows={5}
           required
           maxLength={300}
           aria-describedby="status"
-          onChange={(e) =>
-            save({ draft: e.target.value, published }, "", "Draft")
-          }
+          onChange={(e) => edit({ summary: e.target.value })}
         />
         <div className="flex flex-wrap gap-3 items-center mt-4">
           <button
             className="action"
-            disabled={!changed || !draft.trim()}
-            onClick={() =>
-              save(
-                { draft: draft.trim(), published: draft.trim() },
-                "Published in this demo only.",
-                "Published",
-              )
-            }
+            disabled={!changed || !draft.summary.trim()}
+            onClick={publish}
           >
             Simulate publish
           </button>
@@ -85,12 +129,12 @@ export function Workshop({
           </button>
         </div>
         <p className="hint" id="status" role="status">
-          {!draft.trim()
+          {!draft.summary.trim()
             ? "Summary is required."
             : notice ||
               (changed
-                ? "Draft only. The published card still has the previous text."
-                : "Edit the text to create a draft.")}
+                ? "Draft only. The published card is unchanged."
+                : "Choose a thumbnail or edit the summary to create a draft.")}
         </p>
       </div>
       <div className="min-w-0">
@@ -119,7 +163,7 @@ export function Workshop({
           <ProjectCard
             project={{
               ...project,
-              summary: mode === "Published" ? published : draft,
+              ...(mode === "Published" ? published : draft),
             }}
             preview
           />

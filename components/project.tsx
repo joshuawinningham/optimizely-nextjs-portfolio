@@ -1,20 +1,16 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/lib/model";
+import { thumbnailPath } from "@/lib/thumbnails";
 
-const covers = new Set([
-  "true-tourney",
-  "inventory",
-  "art-party",
-  "scale-visibility",
-]);
-export function Cover({ slug }: { slug: string }) {
-  const art = covers.has(slug) ? slug : "scale-visibility";
+function Cover({ project }: { project: Project }) {
+  const path = thumbnailPath(project.thumbnail, project.image);
+  if (!path) return null;
   return (
     <div
       className="cover"
       aria-hidden
-      style={{ backgroundImage: "url(/covers/" + art + ".svg)" }}
+      style={{ backgroundImage: `url(${path})` }}
     />
   );
 }
@@ -36,7 +32,7 @@ export function ProjectCard({
 }) {
   const content = (
     <>
-      <Cover slug={p.slug} />
+      <Cover project={p} />
       <div className="info">
         <div className="eyebrow">{p.category}</div>
         <h2>{p.title}</h2>
