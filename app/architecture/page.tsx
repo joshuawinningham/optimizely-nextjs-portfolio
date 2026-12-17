@@ -8,7 +8,8 @@ import { SourceLabel } from "@/components/source";
 export const metadata: Metadata = { title: "How it works" };
 export default async function Architecture() {
   const { source, projects } = await getProjects();
-  const local = source === "local",
+  const cms13 = source === "local13",
+    local = source === "local" || cms13,
     graph = source === "graph";
   return (
     <article className="inner">
@@ -29,7 +30,9 @@ export default async function Architecture() {
           <p>
             {graph
               ? "Editors maintain PortfolioProject records in a hosted CMS. Only published, publicly readable records are requested."
-              : "My local CMS 12 installation stores project fields in SQL. Its custom feed returns published, visible case studies in display order."}
+              : cms13
+                ? "I modeled four case studies in Optimizely CMS 13 on .NET 10. The editor saves content to a separate local SQL database. A custom API exposes published projects."
+                : "My local CMS 12 installation stores project fields in SQL. Its custom feed returns published, visible case studies in display order."}
           </p>
         </section>
         <section>
@@ -58,16 +61,46 @@ export default async function Architecture() {
       <div className="architecture grid gap-9 lg:grid-cols-2">
         <section>
           <h2>Editor view</h2>
-          <p>My local Optimizely CMS 12 workspace.</p>
-          <a href="/images/editor.png" className="block mt-5">
-            <Image
-              width={1660}
-              height={1000}
-              sizes="(min-width: 1000px) 45vw, 100vw"
-              src="/images/editor.png"
-              alt="Open a full screenshot of the CMS 12 Pages tree and the editable portfolio homepage"
-            />
-          </a>
+          {cms13 ? (
+            <>
+              <p>
+                Change a thumbnail in the local CMS 13 editor, publish it and
+                refresh the gallery. The practice demo only changes browser
+                state.
+              </p>
+              <a
+                className="action mt-5"
+                href="http://localhost:5088/Optimizely/CMS/"
+              >
+                Open CMS 13 <ArrowRight size={17} aria-hidden />
+              </a>
+              <p className="mt-5">
+                <a
+                  className="underline"
+                  href="http://localhost:5088/api/projects"
+                >
+                  Published JSON
+                </a>
+                {" · "}
+                <a className="underline" href="http://localhost:5088/">
+                  Razor site
+                </a>
+              </p>
+            </>
+          ) : (
+            <>
+              <p>My local Optimizely CMS 12 workspace.</p>
+              <a href="/images/editor.png" className="block mt-5">
+                <Image
+                  width={1660}
+                  height={1000}
+                  sizes="(min-width: 1000px) 45vw, 100vw"
+                  src="/images/editor.png"
+                  alt="Open a full screenshot of the CMS 12 Pages tree and the editable portfolio homepage"
+                />
+              </a>
+            </>
+          )}
         </section>
         <section>
           <h2>The query</h2>
