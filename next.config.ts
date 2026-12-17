@@ -1,5 +1,10 @@
 import type { NextConfig } from "next";
 const config: NextConfig = {
+  // Use a separate dev cache and server lock while the CMS 12 demo runs.
+  ...(process.env.CONTENT_SOURCE === "local" &&
+  process.env.CMS_LOCAL_VERSION === "13"
+    ? { distDir: ".next-cms13" }
+    : {}),
   poweredByHeader: false,
   devIndicators: false,
   images: { localPatterns: [{ pathname: "/images/**", search: "" }] },

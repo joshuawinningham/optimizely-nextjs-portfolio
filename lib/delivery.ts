@@ -55,7 +55,7 @@ export function projectFields(p: Project, index: number) {
 }
 
 async function localQuery(rows: Project[]) {
-  // The CMS 12 feed already orders visible records by rank, then title.
+  // The local CMS feed already orders visible records by rank, then title.
   const rootValue = {
     PortfolioProject({
       limit,
@@ -101,10 +101,14 @@ const result = z.object({
 
 export function sourceFrom(env: Record<string, string | undefined>): Source {
   const source = env.CONTENT_SOURCE ?? "snapshot";
-  if (source === "local" && (env.VERCEL || env.NODE_ENV !== "development")) {
-    throw new Error("Local feed requires development mode on this computer.");
+  if (source === "local") {
+    if (env.VERCEL || env.NODE_ENV !== "development") {
+      throw new Error("Local feed requires development mode on this computer.");
+    }
+    const version = z.enum(["12", "13"]).parse(env.CMS_LOCAL_VERSION ?? "12");
+    return version === "13" ? "local13" : "local";
   }
-  return z.enum(["snapshot", "local", "graph"]).parse(source);
+  return z.enum(["snapshot", "graph"]).parse(source);
 }
 
 export async function deliver(
@@ -116,7 +120,9 @@ export async function deliver(
     source === "graph"
       ? await graphQuery(singleKey)
       : await localQuery(
-          source === "local" ? await readLocal() : catalog.parse(snapshot),
+          source === "snapshot"
+            ? catalog.parse(snapshot)
+            : await readLocal(source),
         );
   const parsed = result.safeParse(raw);
   if (!parsed.success)
