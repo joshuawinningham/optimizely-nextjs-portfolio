@@ -59,6 +59,12 @@ Start a compatible local CMS with an anonymous, published-only feed at `http://1
 - Run `npm run sync` to replace the snapshot after validating the feed and checking referenced images. Review `git diff -- content/projects.json` before committing. Confirm the text, links and screenshots are intended for public release.
 - Restart in the default mode to check the snapshot without the CMS.
 
+### Run next to the local CMS 13 project
+
+With the companion CMS 13 backend running at [localhost:5088](http://localhost:5088/), run `npm run dev:cms13` and open [the CMS 13 gallery](http://127.0.0.1:5089/). This command sets `CONTENT_SOURCE=local` and `CMS_LOCAL_VERSION=13`. A separate development cache lets the CMS 12 and CMS 13 galleries run at the same time.
+
+Edit TrueTourney in the [CMS 13 editor](http://localhost:5088/Optimizely/CMS/), publish and refresh the gallery. The server fetches the [published JSON](http://localhost:5088/api/projects) for each request and runs GraphQL.js locally. The original `dev:cms` and `sync` commands still use CMS 12. The deployed snapshot and optional hosted Graph adapter keep their existing behavior.
+
 ## Verify a release
 
 ```sh
