@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
-import data from "../content/projects.json" with { type: "json" };
+import exported from "../content/projects.json" with { type: "json" };
+const data = exported.projects;
 
 test("gallery, list and case study pages", async ({ page }, info) => {
   const errors: string[] = [];

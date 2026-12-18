@@ -1,6 +1,7 @@
 import type { Source } from "@/lib/model";
+import { snapshotVersion } from "@/lib/projects";
 export const sourceNames: Record<Source, string> = {
-  snapshot: "CMS 12 export",
+  snapshot: `CMS ${snapshotVersion} export`,
   local: "Local CMS 12 feed",
   local13: "Local CMS 13 feed",
   graph: "Optimizely Graph",

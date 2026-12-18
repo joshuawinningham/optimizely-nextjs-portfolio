@@ -1,10 +1,17 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import snapshot from "../content/projects.json" with { type: "json" };
+import exported from "../content/projects.json" with { type: "json" };
 import { deliver, sourceFrom, query } from "../lib/delivery.ts";
 import { catalog } from "../lib/model.ts";
 import { thumbnailKeys, thumbnailPath } from "../lib/thumbnails.ts";
 import { access } from "node:fs/promises";
+const snapshot = exported.projects;
+
+test("the reviewed export records its CMS version without editor metadata", () => {
+  assert.ok([12, 13].includes(exported.cmsVersion));
+  assert.deepEqual(Object.keys(exported).sort(), ["cmsVersion", "projects"]);
+  assert.deepEqual(catalog.parse(snapshot), snapshot);
+});
 
 test("query maps every visible field and preserves the published sort order", async () => {
   const { items, projects } = await deliver("snapshot", snapshot);
