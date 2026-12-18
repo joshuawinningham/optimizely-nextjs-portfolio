@@ -3,10 +3,10 @@ import { LayoutGrid, List } from "lucide-react";
 import { useState } from "react";
 export function Gallery({
   children,
-  cms13,
+  intro,
 }: {
   children: React.ReactNode;
-  cms13: boolean;
+  intro: string;
 }) {
   const [list, setList] = useState(false);
   return (
@@ -17,11 +17,7 @@ export function Gallery({
             Selected <em>work</em>
             <span className="dot">.</span>
           </h1>
-          <p>
-            {cms13
-              ? "Web applications by Joshua Winningham, published locally with Optimizely CMS 13."
-              : "Web applications by Joshua Winningham, curated with Optimizely CMS."}
-          </p>
+          <p>{intro}</p>
         </div>
         <div role="group" aria-label="Project layout" className="tabs">
           <button
