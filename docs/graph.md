@@ -1,6 +1,6 @@
 # Connecting a SaaS tenant
 
-The public demo runs from an Optimizely CMS 12 snapshot. This is the intended contract for a future Optimizely CMS (SaaS) tenant. Optimizely Graph generates its schema from the actual content type. Verify the field names and sort syntax in that tenant before switching the site.
+The public demo runs from an Optimizely CMS 13 snapshot queried locally with GraphQL.js. This is the intended contract for a future Optimizely CMS (SaaS) tenant. Optimizely Graph generates its schema from the actual content type. Verify the field names and sort syntax in that tenant before switching the site.
 
 1. Obtain a CMS (SaaS) instance with Optimizely Graph access. Use [Optimizely's setup guide](https://docs.optimizely.com/cms-saas/docs/get-started-saas) to set up editor roles and content types.
 2. Create a content type with Graph key `PortfolioProject` and the following properties. Use plain text for strings. Keep links and screenshot paths as strings so the query can read scalar values.
