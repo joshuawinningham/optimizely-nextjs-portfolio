@@ -1,7 +1,13 @@
 "use client";
 import { LayoutGrid, List } from "lucide-react";
 import { useState } from "react";
-export function Gallery({ children }: { children: React.ReactNode }) {
+export function Gallery({
+  children,
+  intro,
+}: {
+  children: React.ReactNode;
+  intro: string;
+}) {
   const [list, setList] = useState(false);
   return (
     <section aria-labelledby="work-title">
@@ -11,9 +17,7 @@ export function Gallery({ children }: { children: React.ReactNode }) {
             Selected <em>work</em>
             <span className="dot">.</span>
           </h1>
-          <p>
-            Web applications by Joshua Winningham, curated with Optimizely CMS.
-          </p>
+          <p>{intro}</p>
         </div>
         <div role="group" aria-label="Project layout" className="tabs">
           <button

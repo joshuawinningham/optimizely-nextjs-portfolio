@@ -35,14 +35,21 @@ export const catalog = z
     "Duplicate project slug",
   );
 export type Project = z.infer<typeof project>;
-export type Source = "snapshot" | "local" | "graph";
+export type LocalSource = "local" | "local13";
+export type Source = "snapshot" | LocalSource | "graph";
 
-export async function readLocal() {
-  const res = await fetch("http://127.0.0.1:5086/api/projects", {
+const feeds = {
+  local: "http://127.0.0.1:5086/api/projects",
+  local13: "http://127.0.0.1:5088/api/projects",
+} as const;
+
+export async function readLocal(source: LocalSource = "local") {
+  const res = await fetch(feeds[source], {
     signal: AbortSignal.timeout(4500),
     redirect: "error",
     cache: "no-store",
   });
-  if (!res.ok) throw new Error("CMS 12 feed unavailable");
+  if (!res.ok)
+    throw new Error("Local CMS feed unavailable (HTTP " + res.status + ")");
   return catalog.parse(await res.json());
 }
