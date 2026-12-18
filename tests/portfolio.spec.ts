@@ -2,6 +2,38 @@ import { test, expect } from "@playwright/test";
 import exported from "../content/projects.json" with { type: "json" };
 const data = exported.projects;
 
+test("public snapshot identifies its CMS version and keeps the local editor private", async ({
+  page,
+}) => {
+  test.skip(
+    /^http:\/\/(localhost|127\.0\.0\.1):508[79]\/?$/.test(
+      process.env.BASE_URL ?? "",
+    ),
+    "The local dev galleries intentionally use a live source.",
+  );
+  await page.goto("/");
+  await expect(page.getByRole("main")).toContainText(
+    `exported from Optimizely CMS ${exported.cmsVersion}`,
+  );
+  for (const path of ["/architecture", "/demo"]) {
+    await page.goto(path);
+    await expect(
+      page.getByText(`CMS ${exported.cmsVersion} export`, { exact: true }),
+    ).toBeVisible();
+    await expect(
+      page.locator('a[href*="localhost"], a[href*="127.0.0.1"]'),
+    ).toHaveCount(0);
+    if (path === "/architecture" && exported.cmsVersion === 13) {
+      await expect(
+        page.getByRole("link", { name: "View CMS 13 source" }),
+      ).toHaveAttribute(
+        "href",
+        "https://github.com/joshuawinningham/optimizely-cms-13",
+      );
+    }
+  }
+});
+
 test("gallery, list and case study pages", async ({ page }, info) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
@@ -64,6 +96,9 @@ test("editing a draft only changes the local simulation", async ({
   await page.getByRole("button", { name: "Published", exact: true }).click();
   await expect(page.getByRole("article")).toContainText(data[0].summary);
   await publish.click();
+  await expect(page.getByRole("status")).toContainText(
+    "The gallery and CMS are unchanged.",
+  );
   await expect(page.getByRole("article")).toContainText("A new description");
   await page.getByRole("button", { name: "GraphQL" }).click();
   await expect(page.locator("pre")).toContainText(data[0].summary);
