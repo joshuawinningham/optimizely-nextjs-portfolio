@@ -41,7 +41,7 @@ export function Workshop({
     const next = { ...draft, summary: draft.summary.trim() };
     save(
       { draft: next, published: next },
-      "Published in this demo only.",
+      "Preview updated. The gallery and CMS are unchanged.",
       "Published",
     );
   }

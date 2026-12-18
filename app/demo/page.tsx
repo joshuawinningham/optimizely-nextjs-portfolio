@@ -13,8 +13,8 @@ export default async function Demo() {
         <span className="dot">.</span>
       </h1>
       <p className="lede">
-        Pick a thumbnail or edit the summary, then compare your draft with the
-        published card. This simulation resets when you reload.
+        Pick a thumbnail or edit the summary. “Simulate publish” updates only
+        the preview card. Reload to restore the original content.
       </p>
       <Workshop projects={projects} items={items} />
     </section>
